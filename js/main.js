@@ -35,34 +35,18 @@ const io = new IntersectionObserver((entries) => {
 
 revealTargets.forEach(el => io.observe(el));
 
-// Contact form submission
+// Contact form: opens the visitor's email app with the details filled in
 const form = document.getElementById('contactForm');
 const status = document.getElementById('formStatus');
 
-form.addEventListener('submit', async (e) => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  // Run the browser's own validation (email format, required fields) and
-  // show its native "please fix this field" bubble if something's wrong.
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
   }
 
-  status.textContent = 'Sending…';
-  status.classList.remove('error');
-
-  // Interface-only build: no backend is wired up, so there's nothing to
-  // POST to. Simulate a short delay then show the same success state the
-  // real form would show. Replace this block with a real fetch('/api/contact', ...)
-  // once you have a server (or a service like Formspree) to send it to.
-  setTimeout(() => {
-    status.textContent = "Thanks — we've got your request and will be in touch shortly.";
-    form.reset();
-  }, 600);
-});
-
-  status.textContent = 'Opening your email app…';
   status.classList.remove('error');
 
   const data = Object.fromEntries(new FormData(form).entries());
@@ -74,8 +58,7 @@ form.addEventListener('submit', async (e) => {
     `Service needed: ${data.service}\n\n` +
     `Job details:\n${data.message}`;
 
-  const mailto = `mailto:contact@keenheart.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailto;
+  window.location.href = `mailto:contact@keenheart.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   status.textContent = "Your email app should now be open with the details filled in — just hit send.";
   form.reset();
