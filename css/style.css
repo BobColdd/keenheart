@@ -275,7 +275,12 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
   color:var(--orange-deep);
 }
 .card-link:hover{ text-decoration:underline; }
-
+/* Software */
+.software{ padding-block:0 70px; }
+.product-link{ text-decoration:none; }
+.product-link:hover{ text-decoration:underline; }
+#services, #process, #why, #contact{ scroll-margin-top:70px; }
+#software{ scroll-margin-top:96px; }
 /* ==========================================================================
    Process
    ========================================================================== */
